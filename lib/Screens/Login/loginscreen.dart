@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:instagram_app/Screens/Signup/signupscreen.dart';
 import 'package:instagram_app/Widgets/uihelper.dart';
 import '../Bottomnav/bottomnavscreen.dart';
 
@@ -75,7 +76,12 @@ class Loginscreen extends StatelessWidget {
                   "Don't have an account?",
                   style: TextStyle(fontSize: 14, color: Colors.white),
                 ),
-                Uihelper.CustomTextButton(text: "Sign Up", callback: () {}),
+                Uihelper.CustomTextButton(text: "Sign Up", callback: () {
+                  Navigator.pushReplacement(
+                    context,
+                    MaterialPageRoute(builder: (context) => Signupscreen()),
+                  );
+                }),
               ],
             ),
           ],

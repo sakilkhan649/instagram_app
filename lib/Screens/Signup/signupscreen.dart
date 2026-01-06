@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:instagram_app/Widgets/uihelper.dart';
+import '../Bottomnav/bottomnavscreen.dart';
 import '../Login/loginscreen.dart';
 
 class Signupscreen extends StatelessWidget {
@@ -13,7 +14,7 @@ class Signupscreen extends StatelessWidget {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Uihelper.CustomImage(imgurl: "logo.png"),
+            Uihelper.CustomImage(imgurl: "instagramlogo.png"),
             SizedBox(height: 30),
             Uihelper.CustomTextField(
               controller: emailController,
@@ -36,7 +37,15 @@ class Signupscreen extends StatelessWidget {
               textInputType: TextInputType.name,
             ),
             SizedBox(height: 30),
-            Uihelper.CustomButton(callback: () {}, buttonname: "Sign Up"),
+            Uihelper.CustomButton(
+              callback: () {
+                Navigator.pushReplacement(
+                  context,
+                  MaterialPageRoute(builder: (context) => Bottomnavscreen()),
+                );
+              },
+              buttonname: "Sign Up",
+            ),
             SizedBox(height: 20),
             Row(
               mainAxisAlignment: MainAxisAlignment.center,
